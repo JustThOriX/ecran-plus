@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_deep">#FF030608</color>
+    <color name="bg_panel_start">#E60D1D29</color>
+    <color name="bg_panel_end">#CC050A10</color>
+    <color name="cyan">#FF00E5FF</color>
+    <color name="cyan_bright">#FFB8F7FF</color>
+    <color name="cyan_deep">#FF00A9C4</color>
+    <color name="cyan_soft">#FF7FD8E6</color>
+    <color name="text_primary">#FFF2FBFF</color>
+    <color name="text_secondary">#FFB6C9D2</color>
+    <color name="text_muted">#FF7E97A3</color>
+    <color name="red">#FFFF4D6D</color>
+    <color name="red_soft">#FFFF9AAE</color>
+    <color name="ink_dark">#FF021016</color>
+    <color name="icon_bg">#FF030608</color>
+    <color name="track">#FF12242E</color>
+    <color name="panel_stroke">#3300E5FF</color>
+    <color name="panel_stroke_strong">#6600E5FF</color>
+</resources>

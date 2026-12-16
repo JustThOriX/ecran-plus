@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_deep">
+
+    <fr.ecranplus.app.HudBackgroundView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="22dp">
+
+            <!-- En-tête -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/rajdhani_semibold"
+                        android:letterSpacing="0.14"
+                        android:shadowColor="#9900E5FF"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="14"
+                        android:text="ÉCRAN+"
+                        android:textColor="@color/cyan"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:letterSpacing="0.06"
+                        android:text="CHRONO D'ÉCRAN · GARDE LE CONTRÔLE"
+                        android:textColor="@color/text_muted"
+                        android:textSize="8.5sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnSettings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/share_tech_mono"
+                    android:letterSpacing="0.08"
+                    android:paddingStart="14dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="9dp"
+                    android:text="RÉGLAGES"
+                    android:textColor="@color/cyan"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <!-- Carte de permission (visible tant que l'accès à l'usage n'est pas accordé) -->
+            <LinearLayout
+                android:id="@+id/permissionCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_panel"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/rajdhani_semibold"
+                    android:letterSpacing="0.06"
+                    android:text="ACCÈS AU TEMPS D'ÉCRAN REQUIS"
+                    android:textColor="@color/cyan"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Autorise Écran+ à lire le temps d'écran pour compter tes points en direct. Aucune donnée ne quitte le téléphone."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/btnGrant"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_button_cyan"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/share_tech_mono"
+                    android:gravity="center"
+                    android:letterSpacing="0.08"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:text="AUTORISER L'ACCÈS"
+                    android:textColor="@color/ink_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Ligne d'état -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/statusPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill"
+                    android:fontFamily="@font/share_tech_mono"
+                    android:letterSpacing="0.06"
+                    android:paddingStart="12dp"
+                    android:paddingTop="7dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="7dp"
+                    android:text="● SUIVI EN DIRECT"
+                    android:textColor="@color/cyan"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/tvDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/share_tech_mono"
+                    android:gravity="end"
+                    android:letterSpacing="0.05"
+                    android:text="—"
+                    android:textColor="@color/text_muted"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <!-- Jauge principale : temps d'écran du jour -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="286dp"
+                android:layout_marginTop="8dp">
+
+                <fr.ecranplus.app.RingGaugeView
+                    android:id="@+id/ring"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:letterSpacing="0.1"
+                        android:text="TEMPS D'ÉCRAN AUJOURD'HUI"
+                        android:textColor="@color/text_muted"
+                        android:textSize="9.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvScreenTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:shadowColor="#8000E5FF"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="14"
+                        android:text="00:00:00"
+                        android:textColor="@color/text_primary"
+                        android:textSize="38sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvSubStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/rajdhani_semibold"
+                        android:text="Sous l'objectif"
+                        android:textColor="@color/cyan"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tvAlert"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:letterSpacing="0.05"
+                        android:text="⚠ PLUS DE POINTS"
+                        android:textColor="@color/red"
+                        android:textSize="9sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Objectif et barre de progression -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_panel"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:letterSpacing="0.08"
+                        android:text="OBJECTIF QUOTIDIEN"
+                        android:textColor="@color/text_muted"
+                        android:textSize="9.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvGoal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/rajdhani_semibold"
+                        android:shadowColor="#6600E5FF"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="10"
+                        android:text="3 h 00"
+                        android:textColor="@color/cyan"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnGoal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_preset"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:letterSpacing="0.06"
+                        android:paddingStart="12dp"
+                        android:paddingTop="7dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="7dp"
+                        android:text="AJUSTER"
+                        android:textColor="@color/cyan"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+
+                <fr.ecranplus.app.HudProgressBar
+                    android:id="@+id/progressGoal"
+                    android:layout_width="match_parent"
+                    android:layout_height="28dp"
+                    android:layout_marginTop="4dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvGoalPct"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:text="0 % de l'objectif"
+                        android:textColor="@color/text_muted"
+                        android:textSize="9.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvGoalDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:text="3 h 00 restantes"
+                        android:textColor="@color/cyan"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Points du jour et total -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_panel"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:letterSpacing="0.08"
+                        android:text="POINTS DU JOUR"
+                        android:textColor="@color/text_muted"
+                        android:textSize="9sp" />
+
+                    <TextView
+                        android:id="@+id/tvPointsToday"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:shadowColor="#9900E5FF"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="12"
+                        android:text="0"
+                        android:textColor="@color/cyan"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:text="+1 pt / min sous l'objectif"
+                        android:textColor="@color/text_muted"
+                        android:textSize="8sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_panel"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:letterSpacing="0.08"
+                        android:text="TOTAL"
+                        android:textColor="@color/text_muted"
+                        android:textSize="9sp" />
+
+                    <TextView
+                        android:id="@+id/tvTotalPoints"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:shadowColor="#6600E5FF"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="12"
+                        android:text="0"
+                        android:textColor="@color/text_primary"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLevelName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:text="NIV. 1 · RECRUE"
+                        android:textColor="@color/cyan_soft"
+                        android:textSize="8sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Niveau -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_panel"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvLevelTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/rajdhani_semibold"
+                        android:letterSpacing="0.05"
+                        android:text="NIVEAU 1 · RECRUE"
+                        android:textColor="@color/cyan"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLevelPts"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:text="0 / 500 pts"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+
+                <fr.ecranplus.app.HudProgressBar
+                    android:id="@+id/progressLevel"
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:id="@+id/tvNextLevel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/share_tech_mono"
+                    android:text="Prochain niveau : Veilleur (500 pts)"
+                    android:textColor="@color/text_muted"
+                    android:textSize="9sp" />
+            </LinearLayout>
+
+            <!-- Série et historique 7 jours -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_panel"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/share_tech_mono"
+                            android:letterSpacing="0.08"
+                            android:text="SÉRIE DE JOURS RÉUSSIS"
+                            android:textColor="@color/text_muted"
+                            android:textSize="9.5sp" />
+
+                        <TextView
+                            android:id="@+id/tvStreak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:fontFamily="@font/rajdhani_semibold"
+                            android:shadowColor="#8000E5FF"
+                            android:shadowDx="0"
+                            android:shadowDy="0"
+                            android:shadowRadius="12"
+                            android:text="0 jour"
+                            android:textColor="@color/cyan"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStreakNote"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/share_tech_mono"
+                            android:text="Bonus +60 pts à minuit si l'objectif est tenu"
+                            android:textColor="@color/text_muted"
+                            android:textSize="8.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/share_tech_mono"
+                    android:letterSpacing="0.08"
+                    android:text="7 DERNIERS JOURS"
+                    android:textColor="@color/text_muted"
+                    android:textSize="9.5sp" />
+
+                <fr.ecranplus.app.HistoryChartView
+                    android:id="@+id/historyChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="138dp"
+                    android:layout_marginTop="4dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:text="■ sous l'objectif"
+                        android:textColor="@color/cyan"
+                        android:textSize="8.5sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:text="■ dépassé"
+                        android:textColor="@color/red"
+                        android:textSize="8.5sp" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/share_tech_mono"
+                        android:gravity="end"
+                        android:text="ligne = objectif"
+                        android:textColor="@color/text_muted"
+                        android:textSize="8.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Pied de page -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="@font/share_tech_mono"
+                android:gravity="center"
+                android:letterSpacing="0.03"
+                android:lineSpacingExtra="2dp"
+                android:text="DONNÉES STOCKÉES SUR CE TÉLÉPHONE\nAUCUN COMPTE · AUCUN SERVEUR"
+                android:textColor="@color/text_muted"
+                android:textSize="8.5sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Animation des points gagnés -->
+    <fr.ecranplus.app.PointsFxView
+        android:id="@+id/pointsFx"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Bandeau de passage de niveau -->
+    <TextView
+        android:id="@+id/levelUpBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="94dp"
+        android:background="@drawable/bg_banner"
+        android:alpha="0"
+        android:elevation="8dp"
+        android:fontFamily="@font/share_tech_mono"
+        android:letterSpacing="0.06"
+        android:paddingStart="18dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="9dp"
+        android:text="NIVEAU SUPÉRIEUR"
+        android:textColor="@color/cyan_bright"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+</FrameLayout>

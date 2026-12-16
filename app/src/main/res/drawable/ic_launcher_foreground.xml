@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Halo extérieur -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,54m-33,0a33,33 0,1 1,66 0a33,33 0,1 1,-66 0"
+        android:strokeColor="#3300E5FF"
+        android:strokeWidth="10" />
+    <!-- Anneau cyan -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,54m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0"
+        android:strokeColor="#FF00E5FF"
+        android:strokeWidth="4" />
+    <!-- Graduations HUD -->
+    <path
+        android:fillColor="#FF00E5FF"
+        android:pathData="M52.5,14h3v7h-3zM52.5,87h3v7h-3zM14,52.5h7v3h-7zM87,52.5h7v3h-7z" />
+    <!-- Plus central -->
+    <path
+        android:fillColor="#FFB8F7FF"
+        android:pathData="M48,38h12v10h10v12h-10v10h-12v-10h-10v-12h10z" />
+</vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Écran+</string>
+    <string name="monitor_service_label">Suivi du temps d\'écran Écran+</string>
+    <string name="usage_permission_label">Accès à l\'utilisation</string>
+</resources>
