@@ -109,8 +109,12 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 2048
           script: |
-            set -o pipefail
-            bash scripts/verify-emulator.sh dist/EcranPlus.apk 2>&1 | tee verification/sortie-verification.txt
+            bash scripts/verify-emulator.sh dist/EcranPlus.apk > /tmp/verif.log 2>&1
+            code=$?
+            cat /tmp/verif.log
+            mkdir -p verification
+            cp /tmp/verif.log verification/sortie-verification.txt
+            exit $code
 
       - name: Publier les captures et rapports de vérification
         if: always()
