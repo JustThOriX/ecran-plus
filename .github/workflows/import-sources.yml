@@ -34,5 +34,6 @@ jobs:
           git config user.name "Buffy"
           git config user.email "buffy@freebuff.local"
           git add -A
+          git reset -q -- .github/workflows/android.yml
           git commit -m "Ecran+ : application Android de temps d'ecran avec points, objectif, niveaux et suivi en arriere-plan" || true
           git push origin HEAD:main
